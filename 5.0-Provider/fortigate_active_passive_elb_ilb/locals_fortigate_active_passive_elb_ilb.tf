@@ -674,13 +674,11 @@ locals {
   role_assignments = {
     "vm-fgt-1" = {
       scope = data.azurerm_subscription.subscription.id
-      #scope                = azurerm_resource_group.resource_group[local.resource_group_name].id
       role_definition_name = "Contributor"
       principal_id         = azurerm_linux_virtual_machine.linux_virtual_machine["vm-fgt-1"].identity[0].principal_id
     }
     "vm-fgt-2" = {
       scope = data.azurerm_subscription.subscription.id
-      #scope                = azurerm_resource_group.resource_group[local.resource_group_name].id
       role_definition_name = "Contributor"
       principal_id         = azurerm_linux_virtual_machine.linux_virtual_machine["vm-fgt-2"].identity[0].principal_id
     }
