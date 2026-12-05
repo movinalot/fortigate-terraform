@@ -29,7 +29,7 @@ As of 2026-07-01, the latest available SKUs are:
 
 ### 7.2
 
-- 7.2.13
+- 7.2.13 & 7.2.14
   - BYOL/FLEX
     - fortinet_fg-vm_byol_72 - Gen1 Intel/AMD
     - fortinet_fg-vm_byol_72_arm64 - Gen2 Arm64
@@ -49,7 +49,7 @@ As of 2026-07-01, the latest available SKUs are:
     - fortinet_fg-vm_payg_74_g2 - Gen2 Intel/AMD
     - fortinet_fg-vm_payg_74_arm64 - Gen2 Arm64
 
-- 7.4.12
+- 7.4.12 / 7.4.13 / 7.4.14
   - BYOL/FLEX
     - fortinet_fg-vm_byol_74_g2 - Gen2 Intel/AMD
     - fortinet_fg-vm_byol_74_arm64 - Gen2 Arm64
@@ -69,7 +69,7 @@ As of 2026-07-01, the latest available SKUs are:
     - fortinet_fg-vm_payg_76_g2 - Gen2 Intel/AMD
     - fortinet_fg-vm_payg_76_arm64 - Gen2 Arm64
 
-- 7.6.7
+- 7.6.7 / 7.6.8 / 7.6.9
   - BYOL/FLEX
     - fortinet_fg-vm_byol_76_g2 - Gen2 Intel/AMD
     - fortinet_fg-vm_byol_76_arm64 - Gen2 Arm64
@@ -86,6 +86,14 @@ As of 2026-07-01, the latest available SKUs are:
     - fortinet_fg-vm_byol_80_arm64 - Gen2 Arm64
   - PAYG
     - fortinet_fg-vm_payg_80 - Gen1 Intel/AMD
+    - fortinet_fg-vm_payg_80_g2 - Gen2 Intel/AMD
+    - fortinet_fg-vm_payg_80_arm64 - Gen2 Arm64
+
+- 8.0.1 / 8.0.2 / 8.0.3
+  - BYOL/FLEX
+    - fortinet_fg-vm_byol_80_g2 - Gen2 Intel/AMD
+    - fortinet_fg-vm_byol_80_arm64 - Gen2 Arm64
+  - PAYG
     - fortinet_fg-vm_payg_80_g2 - Gen2 Intel/AMD
     - fortinet_fg-vm_payg_80_arm64 - Gen2 Arm64
 
