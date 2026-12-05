@@ -16,18 +16,21 @@ locals {
 
   fortigate_1_license_token = var.fortigate_1_license_token
   fortigate_2_license_token = var.fortigate_2_license_token
-  fortigate_license_type    = "payg" # can be "byol", "flex", or "payg"
+  fortigate_license_type    = "flex" # can be "byol", "flex", or "payg"
 
   forti_manager_ip     = ""
   forti_manager_serial = ""
-  admin-sport          = ""
+  admin-sport_1        = "40443"
+  admin-sport_2        = "40444"
+  admin-ssh_1          = "2022"
+  admin-ssh_2          = "2023"
 
   # Refer to the README.md for details on the correct image reference for byol/flex or payg images.
   vm_image = {
     "fortigate" = {
       publisher = "fortinet"
       offer     = "fortinet_fortigate-vm"
-      sku       = "fortinet_fg-vm_payg_80_g2"
+      sku       = local.fortigate_license_type == "flex" || local.fortigate_license_type == "byol" ? "fortinet_fg-vm_byol_80_g2" : "fortinet_fg-vm_payg_80_g2"
       vm_size   = "Standard_F2als_v7"
       version   = "latest" # can be a version number, refer to README.md
     }
@@ -47,24 +50,6 @@ locals {
       location            = azurerm_resource_group.resource_group[local.resource_group_name].location
 
       name              = "pip-elb"
-      allocation_method = "Static"
-      sku               = "Standard"
-      zones             = ["1", "2", "3"]
-    }
-    "pip-fgt_1_mgmt" = {
-      resource_group_name = azurerm_resource_group.resource_group[local.resource_group_name].name
-      location            = azurerm_resource_group.resource_group[local.resource_group_name].location
-
-      name              = "pip-fgt_1_mgmt"
-      allocation_method = "Static"
-      sku               = "Standard"
-      zones             = ["1", "2", "3"]
-    }
-    "pip-fgt_2_mgmt" = {
-      resource_group_name = azurerm_resource_group.resource_group[local.resource_group_name].name
-      location            = azurerm_resource_group.resource_group[local.resource_group_name].location
-
-      name              = "pip-fgt_2_mgmt"
       allocation_method = "Static"
       sku               = "Standard"
       zones             = ["1", "2", "3"]
@@ -137,7 +122,7 @@ locals {
           subnet_id                     = azurerm_subnet.subnet["snet-external"].id
           private_ip_address_allocation = "Static"
           private_ip_address            = cidrhost(azurerm_subnet.subnet["snet-external"].address_prefixes[0], 4)
-          public_ip_address_id          = azurerm_public_ip.public_ip["pip-fgt_1_mgmt"].id
+          public_ip_address_id          = null
         }
       ]
     }
@@ -173,7 +158,7 @@ locals {
           subnet_id                     = azurerm_subnet.subnet["snet-external"].id
           private_ip_address_allocation = "Static"
           private_ip_address            = cidrhost(azurerm_subnet.subnet["snet-external"].address_prefixes[0], 5)
-          public_ip_address_id          = azurerm_public_ip.public_ip["pip-fgt_2_mgmt"].id
+          public_ip_address_id          = null
         }
       ]
     }
@@ -325,7 +310,7 @@ locals {
       name                           = "fgt_1_https"
       loadbalancer_id                = azurerm_lb.lb["lbe-external"].id
       protocol                       = "Tcp"
-      frontend_port                  = "10443"
+      frontend_port                  = local.admin-sport_1
       backend_port                   = "443"
       frontend_ip_configuration_name = "lbe-external_fe_ip"
     }
@@ -334,7 +319,7 @@ locals {
       name                           = "fgt_2_https"
       loadbalancer_id                = azurerm_lb.lb["lbe-external"].id
       protocol                       = "Tcp"
-      frontend_port                  = "20443"
+      frontend_port                  = local.admin-sport_2
       backend_port                   = "443"
       frontend_ip_configuration_name = "lbe-external_fe_ip"
     }
@@ -343,7 +328,7 @@ locals {
       name                           = "fgt_1_ssh"
       loadbalancer_id                = azurerm_lb.lb["lbe-external"].id
       protocol                       = "Tcp"
-      frontend_port                  = "10022"
+      frontend_port                  = local.admin-ssh_1
       backend_port                   = "22"
       frontend_ip_configuration_name = "lbe-external_fe_ip"
     }
@@ -352,8 +337,18 @@ locals {
       name                           = "fgt_2_ssh"
       loadbalancer_id                = azurerm_lb.lb["lbe-external"].id
       protocol                       = "Tcp"
-      frontend_port                  = "20022"
+      frontend_port                  = local.admin-ssh_2
       backend_port                   = "22"
+      frontend_ip_configuration_name = "lbe-external_fe_ip"
+    }
+  }
+
+  lb_outbound_rules = {
+    "outbound" = {
+      name                           = "outbound"
+      loadbalancer_id                = azurerm_lb.lb["lbe-external"].id
+      protocol                       = "All"
+      backend_address_pool_id        = azurerm_lb_backend_address_pool.lb_backend_address_pool["lbe-external_pool"].id
       frontend_ip_configuration_name = "lbe-external_fe_ip"
     }
   }
